@@ -64,9 +64,9 @@ class Settings(BaseSettings):
         """
         self.ORIGIN_CREDENTIALS = {
             "https://deepikachadha.com": OriginCredentials(
-                TOKEN    = self.TOKEN,
-                USER_ID  = self.USER_ID,
-                PASSWORD = self.PASSWORD,
+                TOKEN    = self.DCO_TOKEN,
+                USER_ID  = self.DCO_USER_ID,
+                PASSWORD = self.DCO_PASSWORD,
             ),
             "https://kapdadori.com": OriginCredentials(
                 TOKEN    = self.TOKEN,
