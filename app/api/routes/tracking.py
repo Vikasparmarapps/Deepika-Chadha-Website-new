@@ -1,7 +1,7 @@
 """
 Tracking API routes
 """
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException,Request
 import logging
 
 from app.services.eps_service import EPSService
@@ -12,7 +12,7 @@ eps_service = EPSService()
 
 
 @router.get("/{awb}")
-async def get_tracking(awb: str):
+async def get_tracking(awb: str, request:Request):
     """
     Get tracking information for an AWB number
     
@@ -23,9 +23,9 @@ async def get_tracking(awb: str):
         Tracking details from EPS API
     """
     logger.info(f"Tracking request for AWB={awb}")
-    
+    origin = request.headers.get("origin")
     try:
-        data = await eps_service.get_tracking(awb)
+        data = await eps_service.get_tracking(awb, origin=origin)
         return data
     
     except HTTPException:

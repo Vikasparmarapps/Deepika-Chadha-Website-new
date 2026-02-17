@@ -17,7 +17,7 @@ class EPSService:
         self.base_url = settings.EPS_BASE_URL
         self.timeout = settings.REQUEST_TIMEOUT
     
-    async def get_tracking(self, awb: str) -> dict:
+    async def get_tracking(self,awb: str, origin: str) -> dict:
         """
         Get tracking information for an AWB number
         
@@ -30,10 +30,11 @@ class EPSService:
         Raises:
             HTTPException: If tracking fails or is not found
         """
+        creds = settings.get_credentials_for_origin(origin)
         params = {
-            "Token": settings.TOKEN,
-            "UserID": settings.USER_ID,
-            "Password": settings.PASSWORD,
+            "Token": creds.TOKEN,
+            "UserID": creds.USER_ID,
+            "Password": creds.PASSWORD,
             "AwbNo": awb,
             "Type": "json",
         }
